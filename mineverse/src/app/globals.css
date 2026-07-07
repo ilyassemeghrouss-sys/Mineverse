@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-poppins: "Poppins", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0b0f17;
+  color: #ffffff;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar — dark theme, primary-tinted thumb */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+::-webkit-scrollbar-thumb {
+  background: #16a34a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22c55e;
+}
+
+/* Selection color */
+::selection {
+  background: #22c55e;
+  color: #0b0f17;
+}
+
+@layer components {
+  /* Reusable glass card surface used across sections */
+  .glass-card {
+    @apply relative rounded-xl2 border border-white/10 bg-white/[0.03] backdrop-blur-md;
+  }
+
+  /* Section heading eyebrow label */
+  .eyebrow {
+    @apply inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-primary;
+  }
+
+  /* Gradient text used for emphasis words in headings */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-primary-light to-accent bg-clip-text text-transparent;
+  }
+
+  /* Primary glowing CTA button */
+  .btn-glow {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary px-8 py-4 font-heading font-semibold text-white shadow-glow transition-all duration-300 hover:shadow-glow-lg hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .section-container {
+    @apply mx-auto max-w-7xl px-6 sm:px-8 lg:px-10;
+  }
+}
+
+/* Shimmer effect used on skeletons / subtle highlight sweeps */
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+}
